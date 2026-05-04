@@ -1,0 +1,83 @@
+-- Services
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+
+-- Variables
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Simulation d'une sauvegarde locale pour la session
+-- Note : Pour que ça persiste après avoir quitté le jeu, il faudrait utiliser un DataStore
+_G.HasLoadedBefore = _G.HasLoadedBefore or false
+
+if not _G.HasLoadedBefore then
+    -- Création de l'UI de chargement
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "LoadingScreenSpammer"
+    screenGui.Parent = playerGui
+
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(0, 400, 0, 150)
+    mainFrame.Position = UDim2.new(0.5, -200, 0.5, -75)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    mainFrame.BorderSizePixel = 0
+    mainFrame.Parent = screenGui
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 50)
+    title.Text = "AP SPAMMER [PAID]"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.BackgroundTransparency = 1
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 20
+    title.Parent = mainFrame
+
+    local barBackground = Instance.new("Frame")
+    barBackground.Size = UDim2.new(0.8, 0, 0, 10)
+    barBackground.Position = UDim2.new(0.1, 0, 0.6, 0)
+    barBackground.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    barBackground.BorderSizePixel = 0
+    barBackground.Parent = mainFrame
+
+    local loadingBar = Instance.new("Frame")
+    loadingBar.Size = UDim2.new(0, 0, 1, 0)
+    loadingBar.BackgroundColor3 = Color3.fromRGB(0, 255, 120)
+    loadingBar.BorderSizePixel = 0
+    loadingBar.Parent = barBackground
+
+    local statusText = Instance.new("TextLabel")
+    statusText.Size = UDim2.new(1, 0, 0, 30)
+    statusText.Position = UDim2.new(0, 0, 0.75, 0)
+    statusText.Text = "Loading components... (0%)"
+    statusText.TextColor3 = Color3.fromRGB(200, 200, 200)
+    statusText.BackgroundTransparency = 1
+    statusText.Font = Enum.Font.Gotham
+    statusText.TextSize = 14
+    statusText.Parent = mainFrame
+
+    -- Animation de la barre (30 secondes)
+    local loadingTime = 30
+    local tweenInfo = TweenInfo.new(loadingTime, Enum.EasingStyle.Linear)
+    local tween = TweenService:Create(loadingBar, tweenInfo, {Size = UDim2.new(1, 0, 1, 0)})
+    
+    tween:Play()
+
+    -- Mise à jour du texte en pourcentage
+    for i = 1, 100 do
+        statusText.Text = "Loading assets... (" .. i .. "%)"
+        task.wait(loadingTime / 100)
+    end
+
+    statusText.Text = "Ready!"
+    task.wait(1)
+    
+    -- On détruit l'UI et on marque comme chargé
+    screenGui:Destroy()
+    _G.HasLoadedBefore = true
+    print("AP Spammer Loaded.")
+else
+    print("AP Spammer bypass loading (already loaded this session).")
+end
+
+-- Ici, tu mets le reste de ton script de spammer
+print("Le script principal est maintenant actif !")
